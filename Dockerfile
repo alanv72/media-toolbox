@@ -27,6 +27,15 @@ RUN apt-get update && \
     mesa-vulkan-drivers \
     libva2 \
     vainfo \
+    procps \
+    htop \
+    iotop \
+    sysstat \
+    pv \
+    parallel \
+    xxd \
+    hashdeep \
+    testdisk \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /work
