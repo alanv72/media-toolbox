@@ -1,35 +1,34 @@
-name: Build and Publish Docker Image
+FROM debian:bookworm-slim
 
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+ENV DEBIAN_FRONTEND=noninteractive
 
-permissions:
-  contents: read
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    libimage-exiftool-perl \
+    libarchive-zip-perl \
+    ffmpeg \
+    imagemagick \
+    mediainfo \
+    python3 \
+    python3-pip \
+    python3-pil \
+    python3-tqdm \
+    python3-yaml \
+    sqlite3 \
+    jq \
+    coreutils \
+    findutils \
+    file \
+    bash \
+    ca-certificates \
+    tzdata \
+    libvulkan1 \
+    vulkan-tools \
+    mesa-vulkan-drivers \
+    libva2 \
+    vainfo \
+    && rm -rf /var/lib/apt/lists/*
 
-jobs:
-  docker:
-    runs-on: ubuntu-latest
+WORKDIR /work
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: Build and push
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/media-toolbox:latest
-          platforms: linux/amd64
+CMD ["/bin/bash"]
