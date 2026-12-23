@@ -31,4 +31,4 @@ RUN apt-get update && \
 
 WORKDIR /work
 
-CMD ["/bin/bash"]
+CMD ["sleep", "infinity"]
